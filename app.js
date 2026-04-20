@@ -174,10 +174,10 @@ function closeModal() {
   render();
 }
 
-function updateField(key, value) {
+function updateField(key, value, rerender = true) {
   state[key] = value;
   persist();
-  render();
+  if (rerender) render();
 }
 
 function updateSetting(key, value) {
@@ -547,11 +547,23 @@ function bindEvents() {
   });
 
   const roundName = document.getElementById('round-name');
-  if (roundName) roundName.addEventListener('input', (e) => updateField('roundName', e.target.value));
+  if (roundName) {
+    roundName.addEventListener('input', (e) => updateField('roundName', e.target.value, false));
+    roundName.addEventListener('change', (e) => updateField('roundName', e.target.value, true));
+    roundName.addEventListener('blur', (e) => updateField('roundName', e.target.value, true));
+  }
   const courseName = document.getElementById('course-name');
-  if (courseName) courseName.addEventListener('input', (e) => updateField('courseName', e.target.value));
+  if (courseName) {
+    courseName.addEventListener('input', (e) => updateField('courseName', e.target.value, false));
+    courseName.addEventListener('change', (e) => updateField('courseName', e.target.value, true));
+    courseName.addEventListener('blur', (e) => updateField('courseName', e.target.value, true));
+  }
   const valuePerDot = document.getElementById('value-per-dot');
-  if (valuePerDot) valuePerDot.addEventListener('input', (e) => updateField('valuePerDot', Number(e.target.value || 0)));
+  if (valuePerDot) {
+    valuePerDot.addEventListener('input', (e) => updateField('valuePerDot', Number(e.target.value || 0), false));
+    valuePerDot.addEventListener('change', (e) => updateField('valuePerDot', Number(e.target.value || 0), true));
+    valuePerDot.addEventListener('blur', (e) => updateField('valuePerDot', Number(e.target.value || 0), true));
+  }
 
   const addBtn = document.getElementById('add-player-btn');
   if (addBtn) addBtn.addEventListener('click', addPlayer);
